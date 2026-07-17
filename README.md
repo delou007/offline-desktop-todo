@@ -8,6 +8,8 @@ A lightweight, local-only task manager built with Python and HTML — no cloud s
 
 I wanted a dead-simple task tracker for my daily work flow — jotting down tasks from my boss, emails, and my own notes, picking a few as "today's priorities," and keeping a lightweight record of completed work I could point back to later. Tools like Asana or Trello felt like overkill for that: too much setup, too many features I'd never touch, and my data living on someone else's server for a personal to-do list. This does exactly what I need and nothing else, fully offline.
 
+*Backend logic (Python) and the core app behavior were written by hand. UI styling and layout (HTML/CSS/JS wiring) were built with AI assistance.*
+
 ## Features
 
 - Add tasks with a priority level (High / Medium / Low)
@@ -22,17 +24,29 @@ I wanted a dead-simple task tracker for my daily work flow — jotting down task
 
 1. **Clone or download this repository.**
 
-2. **Install the dependency:**
+2. **Create and activate a virtual environment:** On Linux/Mac:
+    ```
+    python -m venv .venv
+    source .venv/bin/activate
+    ```
+
+On Windows:
+    ```
+    python -m venv .venv
+    .venv\Scripts\activate
+    ```
+    
+3. **Install the dependency:**
    ```
    pip install pywebview
    ```
 
-3. **Make sure `todos.json` exists** in the project folder. If it isn't there already, create it yourself with this content:
+4. **Make sure `todos.json` exists** in the project folder. If it isn't there already, create it yourself with this content:
    ```json
    []
    ```
 
-4. **Run the app:**
+5. **Run the app:**
    ```
    python app.py
    ```
@@ -43,7 +57,7 @@ A native window should open with the app running. All your tasks are saved to `t
 
 ```
 .
-├── main.py        # Backend — task logic, persistence, opens the window
+├── app.py        # Backend — task logic, persistence, opens the window
 ├── index.html      # App layout
 ├── styles.css      # Styling (glassmorphism UI + lightweight fallback mode)
 ├── script.js       # Bridges the frontend to the Python backend
