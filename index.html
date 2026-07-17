@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Offline Tasks</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app-container">
+        <div class="top-nav">
+            <div class="view-switch" id="view-switch-container">
+                <button class="switch-btn active" id="btn-daily-tasks">Daily</button>
+                <button class="switch-btn" id="btn-all-tasks">All</button>
+                <div class="sliding-line"></div>
+            </div>
+            <button id="btn-archive" class="icon-btn" title="Completed tasks">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="21 8 21 21 3 21 3 8"></polyline><rect x="1" y="3" width="22" height="5"></rect><line x1="10" y1="12" x2="14" y2="12"></line></svg>
+            </button>
+            <button id="btn-effects" class="icon-btn" title="Toggle visual effects (for performance)">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+            </button>
+        </div>
+        <div id="active-workspace">
+            <div class="input-section">
+                <div class="input-wrapper">
+                    <input type="text" id="task-input" placeholder="New task...">
+                </div>
+                <select id="priority-select">
+                    <option value="High">High</option>
+                    <option value="Medium" selected>Medium</option>
+                    <option value="Low">Low</option>
+                </select>
+                <button id="add-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                </button>
+            </div>
+            <div class="views-container">
+                <div id="daily-tasks-view" class="task-view">
+                    <ul id="daily-tasks" class="task-list"></ul>
+                </div>
+                <div id="all-tasks-view" class="task-view hidden">
+                    <h2 class="priority-label high-label">High Priority</h2>
+                    <ul id="priority-high" class="task-list"></ul>
+                    <h2 class="priority-label medium-label">Medium Priority</h2>
+                    <ul id="priority-medium" class="task-list"></ul>
+                    <h2 class="priority-label low-label">Low Priority</h2>
+                    <ul id="priority-low" class="task-list"></ul>
+                </div>
+            </div>
+        </div>
+        <div id="archive-workspace" class="completed-section hidden">
+            <ul id="completed-tasks" class="task-list archive-list"></ul>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
