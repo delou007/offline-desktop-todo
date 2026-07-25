@@ -254,6 +254,7 @@ h2 {
     -webkit-appearance: none;
     width: 20px;
     height: 20px;
+    flex-shrink: 0;
     border: 2px solid var(--text-muted);
     border-radius: 6px;
     margin-right: 18px;
