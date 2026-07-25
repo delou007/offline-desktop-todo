@@ -7,7 +7,7 @@ import os
 class Api():
   def __init__(self):
     # Opening and reading the .json file
-    with open("todos.json") as f:
+    with open("todos.json", "r", encoding="utf-8") as f:
       self.todos = json.load(f)
 
   def get_tasks(self):
@@ -33,8 +33,8 @@ class Api():
 
     self.todos.append(new_todo)
 
-    with open("todos.json", "w") as f:
-      json.dump(self.todos, f, indent=4)
+    with open("todos.json", "w", encoding="utf-8") as f:
+      json.dump(self.todos, f, indent=4, ensure_ascii=False)
 
     return self.todos
 
@@ -42,8 +42,8 @@ class Api():
     self.todos = [todo for todo in self.todos if todo["id"] != task_id]
 
     # Opening and writing new list to .json file
-    with open("todos.json", "w") as f:
-      json.dump(self.todos, f, indent=4)
+    with open("todos.json", "w", encoding="utf-8") as f:
+      json.dump(self.todos, f, indent=4, ensure_ascii=False)
 
     return self.todos
 
@@ -55,8 +55,8 @@ class Api():
         break
 
     # Opening and writing new list to .json file
-    with open("todos.json", "w") as f:
-      json.dump(self.todos, f, indent=4)
+    with open("todos.json", "w", encoding="utf-8") as f:
+      json.dump(self.todos, f, indent=4, ensure_ascii=False)
 
     return self.todos
 
@@ -73,8 +73,8 @@ class Api():
         break
 
     # Opening and writing new list to .json file
-    with open("todos.json", "w") as f:
-      json.dump(self.todos, f, indent=4)
+    with open("todos.json", "w", encoding="utf-8") as f:
+      json.dump(self.todos, f, indent=4, ensure_ascii=False)
 
     return self.todos
 
